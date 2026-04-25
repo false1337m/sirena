@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sirena Karaoke & Bar</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --dark: #02080b;
+      --deep: #061716;
+      --emerald: #0cc7a3;
+      --emerald-soft: rgba(12, 199, 163, 0.16);
+      --gold: #d7bd78;
+      --gold-soft: rgba(215, 189, 120, 0.22);
+      --text: #f8f1df;
+      --muted: #b7c9c3;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(18, 178, 151, .25), transparent 35%),
+        linear-gradient(180deg, #02080b 0%, #061716 45%, #02080b 100%);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.45), transparent 75%);
+      z-index: 0;
+    }
+
+    .bubble {
+      position: fixed;
+      bottom: -80px;
+      width: 9px;
+      height: 9px;
+      border: 1px solid rgba(125, 255, 225, .55);
+      border-radius: 50%;
+      animation: rise linear infinite;
+      opacity: .6;
+      z-index: 1;
+    }
+
+    @keyframes rise {
+      from { transform: translateY(0) scale(.6); opacity: 0; }
+      18% { opacity: .65; }
+      to { transform: translateY(-115vh) scale(1.6); opacity: 0; }
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 8%;
+      background: rgba(2, 8, 11, .62);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(215, 189, 120, .16);
+    }
+
+    .logo {
+      color: var(--gold);
+      letter-spacing: 5px;
+      font-size: 20px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: 1px;
+      transition: .25s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+
+    header {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 20px 80px;
+      overflow: hidden;
+      z-index: 2;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 8%;
+      width: 540px;
+      height: 540px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(12,199,163,.22), transparent 66%);
+      filter: blur(4px);
+      animation: pulse 5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      50% { transform: scale(1.08); opacity: .75; }
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 980px;
+      z-index: 3;
+    }
+
+    .hero-logo {
+      width: min(360px, 78vw);
+      border-radius: 42px;
+      border: 1px solid rgba(215,189,120,.38);
+      box-shadow: 0 0 55px rgba(12,199,163,.22), 0 20px 80px rgba(0,0,0,.7);
+      margin-bottom: 34px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 6px;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(58px, 10vw, 150px);
+      line-height: .88;
+      font-weight: 400;
+      letter-spacing: 10px;
+      color: var(--gold);
+      text-shadow: 0 0 24px rgba(215,189,120,.18);
+      text-transform: uppercase;
+    }
+
+    .subtitle {
+      max-width: 720px;
+      margin: 26px auto 36px;
+      color: var(--muted);
+      font-size: clamp(18px, 2.4vw, 26px);
+      line-height: 1.55;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, rgba(215,189,120,.95), rgba(129, 99, 43, .95));
+      color: #07100f;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: .28s;
+      box-shadow: 0 12px 35px rgba(215,189,120,.16);
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 45px rgba(215,189,120,.28);
+    }
+
+    .btn.secondary {
+      background: rgba(2, 8, 11, .42);
+      color: var(--gold);
+      border-color: rgba(215,189,120,.55);
+    }
+
+    section {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto 90px;
+      padding: 56px;
+      border: 1px solid rgba(215,189,120,.18);
+      border-radius: 38px;
+      background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+      box-shadow: 0 24px 80px rgba(0,0,0,.32);
+      backdrop-filter: blur(18px);
+    }
+
+    h2 {
+      color: var(--gold);
+      font-size: clamp(34px, 5vw, 62px);
+      font-weight: 400;
+      margin-bottom: 22px;
+      letter-spacing: 3px;
+    }
+
+    section > p {
+      color: var(--muted);
+      font-size: 19px;
+      line-height: 1.85;
+      max-width: 820px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top right, rgba(12,199,163,.16), transparent 40%),
+        rgba(1, 12, 14, .66);
+      border: 1px solid rgba(215,189,120,.18);
+      color: var(--text);
+      min-height: 150px;
+      transition: .28s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(215,189,120,.46);
+      box-shadow: 0 20px 46px rgba(0,0,0,.28);
+    }
+
+    .card h3 {
+      color: var(--gold);
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .menu-card {
+      margin-top: 28px;
+      min-height: auto;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(215,189,120,.14);
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .menu-item:last-child {
+      border-bottom: none;
+    }
+
+    .menu-item span:first-child {
+      color: var(--text);
+    }
+
+    .menu-item span:last-child {
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 17px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(215,189,120,.18);
+      background: rgba(1, 12, 14, .76);
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+      font-size: 16px;
+    }
+
+    input::placeholder {
+      color: rgba(183,201,195,.62);
+    }
+
+    form .btn {
+      grid-column: 1 / -1;
+      width: 100%;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .pill {
+      padding: 14px 18px;
+      border-radius: 999px;
+      background: rgba(12,199,163,.09);
+      border: 1px solid rgba(12,199,163,.18);
+      color: var(--muted);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 44px 20px 58px;
+      color: rgba(183,201,195,.7);
+      border-top: 1px solid rgba(215,189,120,.12);
+    }
+
+    @media (max-width: 850px) {
+      .navbar {
+        padding: 16px 22px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      section {
+        padding: 34px 22px;
+        border-radius: 28px;
+        margin-bottom: 54px;
+      }
+
+      .grid, form {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#top" class="logo">Sirena</a>
+    <ul class="nav-links">
+      <li><a href="#about">О клубе</a></li>
+      <li><a href="#rooms">Комнаты</a></li>
+      <li><a href="#bar">Бар</a></li>
+      <li><a href="#booking">Бронь</a></li>
+    </ul>
+  </nav>
+
+  <header id="top">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <img class="hero-logo" src="12e513b7-a5af-4b93-8ff2-31890a5d155c.png" alt="Sirena Karaoke & Bar" />
+      <div class="eyebrow">Karaoke & Bar</div>
+      <h1>Sirena</h1>
+      <p class="subtitle">Премиальный караоке-клуб с атмосферой морской магии, приватными комнатами, авторскими коктейлями и сценой для вашего голоса.</p>
+      <div class="actions">
+        <a href="#booking" class="btn">Забронировать стол</a>
+        <a href="#rooms" class="btn secondary">Смотреть комнаты</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>О клубе</h2>
+    <p>Sirena — это не просто караоке. Это место, где вечер превращается в красивый ритуал: приглушённый свет, глубокие изумрудные оттенки, золото в деталях, сильный звук и ощущение закрытого premium-пространства.</p>
+    <div class="contact-line">
+      <div class="pill">🎤 Premium sound</div>
+      <div class="pill">🍸 Signature cocktails</div>
+      <div class="pill">🌊 Private atmosphere</div>
+    </div>
+  </section>
+
+  <section id="rooms">
+    <h2>Комнаты</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>VIP</h3>
+        <p>До 4 гостей. Камерная атмосфера для свиданий, небольших встреч и особенных вечеров.</p>
+      </div>
+      <div class="card">
+        <h3>Deluxe</h3>
+        <p>До 8 гостей. Уютная комната для компании, праздника или стильного pre-party.</p>
+      </div>
+      <div class="card">
+        <h3>Party</h3>
+        <p>До 15 гостей. Пространство для громких вечеринок, дней рождения и корпоративов.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="bar">
+    <h2>Бар</h2>
+    <p>Авторские коктейли, классика бара и напитки для тех, кто хочет почувствовать магию своего голоса.</p>
+    <div class="card menu-card">
+      <div class="menu-item"><span>Ocean Martini</span><span>35 zł</span></div>
+      <div class="menu-item"><span>Blue Lagoon</span><span>30 zł</span></div>
+      <div class="menu-item"><span>Siren Shot</span><span>20 zł</span></div>
+      <div class="menu-item"><span>Golden Pearl</span><span>38 zł</span></div>
+    </div>
+  </section>
+
+  <section id="booking">
+    <h2>Бронирование</h2>
+    <p>Оставьте заявку — администратор свяжется с вами для подтверждения времени и комнаты.</p>
+    <form onsubmit="book(event)">
+      <input type="text" placeholder="Ваше имя" required />
+      <input type="tel" placeholder="Телефон" required />
+      <input type="date" required />
+      <input type="time" required />
+      <select required>
+        <option value="">Выберите комнату</option>
+        <option>VIP</option>
+        <option>Deluxe</option>
+        <option>Party</option>
+      </select>
+      <input type="number" placeholder="Количество гостей" min="1" />
+      <button class="btn" type="submit">Отправить заявку</button>
+    </form>
+  </section>
+
+  <footer>
+    © 2026 Sirena Karaoke & Bar · Poczuj magię swojego głosu
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      for (let i = 0; i < 32; i++) {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.style.left = Math.random() * 100 + '%';
+        bubble.style.width = 5 + Math.random() * 12 + 'px';
+        bubble.style.height = bubble.style.width;
+        bubble.style.animationDuration = 12 + Math.random() * 12 + 's';
+        bubble.style.animationDelay = Math.random() * 9 + 's';
+        document.body.appendChild(bubble);
+      }
+    });
+
+    function book(event) {
+      event.preventDefault();
+      alert('Ваша заявка принята. Мы свяжемся с вами для подтверждения бронирования.');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
